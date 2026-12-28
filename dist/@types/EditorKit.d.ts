@@ -11,6 +11,7 @@ export default class EditorKit {
     private note?;
     private ignoreNextTextChange?;
     constructor(delegate: EditorKitDelegate, options: EditorKitOptions);
+    deinit(): void;
     private connectToBridge;
     private configureFileSafe;
     /**

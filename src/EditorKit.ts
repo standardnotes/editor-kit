@@ -21,11 +21,17 @@ export default class EditorKit {
     this.connectToBridge()
   }
 
+  public deinit(): void {
+    this.componentRelay?.deinit()
+    this.componentRelay = undefined
+  }
+
   private connectToBridge() {
-    const { coallesedSaving, coallesedSavingDelay, mode } = this.options
+    const { coallesedSaving, coallesedSavingDelay, localization, mode } = this.options
 
     this.componentRelay = new ComponentRelay({
       targetWindow: window,
+      localization,
       options: {
         coallesedSaving,
         /**
@@ -81,6 +87,10 @@ export default class EditorKit {
       }
 
       this.delegate.onNoteValueChange && (await this.delegate.onNoteValueChange(note))
+      if (!this.componentRelay) {
+        return
+      }
+
       this.delegate.setEditorRawText(text)
 
       if (this.delegate.onNoteLockToggle) {
