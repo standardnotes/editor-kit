@@ -17,7 +17,7 @@
     "start": "webpack -w --config webpack.dev.js"
   },
   "dependencies": {
-    "@standardnotes/component-relay": "standardnotes/component-relay#3f0df92e95a099b39f9694bd5b437a6f3ade752a",
+    "@standardnotes/component-relay": "standardnotes/component-relay#1b9bc5663d259bc6b69a10a80bd7dc96ec63abc9",
     "@standardnotes/models": "1.34.3",
     "@standardnotes/snjs": "2.147.2"
   },
